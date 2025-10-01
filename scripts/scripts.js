@@ -25,7 +25,11 @@ export function moveAttributes(from, to, attributes) {
   attributes.forEach((attr) => {
     const value = from.getAttribute(attr);
     if (value) {
+<<<<<<< HEAD
       to?.setAttribute(attr, value);
+=======
+      to.setAttribute(attr, value);
+>>>>>>> dea2bd6 (Initial commit)
       from.removeAttribute(attr);
     }
   });

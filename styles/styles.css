@@ -157,7 +157,11 @@ button {
 a:any-link {
   color: var(--link-color);
   text-decoration: none;
+<<<<<<< HEAD
   overflow-wrap: break-word;
+=======
+  word-break: break-word;
+>>>>>>> dea2bd6 (Initial commit)
 }
 
 a:hover {

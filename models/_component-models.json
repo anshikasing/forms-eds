@@ -1,8 +1,11 @@
 [
   {
+<<<<<<< HEAD
     "...": "./_page.json#/models"
   },
   {
+=======
+>>>>>>> dea2bd6 (Initial commit)
     "...": "./_image.json#/models"
   },
   {

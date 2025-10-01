@@ -5,7 +5,10 @@ import {
   decorateIcons,
   decorateSections,
   loadBlock,
+<<<<<<< HEAD
   loadScript,
+=======
+>>>>>>> dea2bd6 (Initial commit)
   loadSections,
 } from './aem.js';
 import { decorateRichtext } from './editor-support-rte.js';
@@ -24,11 +27,15 @@ async function applyChanges(event) {
   const { content } = updates[0];
   if (!content) return false;
 
+<<<<<<< HEAD
   // load dompurify
   await loadScript(`${window.hlx.codeBasePath}/scripts/dompurify.min.js`);
 
   const sanitizedContent = window.DOMPurify.sanitize(content, { USE_PROFILES: { html: true } });
   const parsedUpdate = new DOMParser().parseFromString(sanitizedContent, 'text/html');
+=======
+  const parsedUpdate = new DOMParser().parseFromString(content, 'text/html');
+>>>>>>> dea2bd6 (Initial commit)
   const element = document.querySelector(`[data-aue-resource="${resource}"]`);
 
   if (element) {
@@ -50,7 +57,13 @@ async function applyChanges(event) {
     if (block) {
       const blockResource = block.getAttribute('data-aue-resource');
       const newBlock = parsedUpdate.querySelector(`[data-aue-resource="${blockResource}"]`);
+<<<<<<< HEAD
       if (newBlock) {
+=======
+      if (block.dataset.aueModel === 'form') {
+        return true;
+      } else if (newBlock) {
+>>>>>>> dea2bd6 (Initial commit)
         newBlock.style.display = 'none';
         block.insertAdjacentElement('afterend', newBlock);
         decorateButtons(newBlock);
@@ -93,7 +106,11 @@ async function applyChanges(event) {
   return false;
 }
 
+<<<<<<< HEAD
 function attachEventListners(main) {
+=======
+async function attachEventListners(main) {
+>>>>>>> dea2bd6 (Initial commit)
   [
     'aue:content-patch',
     'aue:content-update',
@@ -106,6 +123,7 @@ function attachEventListners(main) {
     const applied = await applyChanges(event);
     if (!applied) window.location.reload();
   }));
+<<<<<<< HEAD
 }
 
 attachEventListners(document.querySelector('main'));
@@ -117,3 +135,10 @@ decorateRichtext();
 // for new richtext-instrumented elements. this happens for example when using experimentation.
 const observer = new MutationObserver(() => decorateRichtext());
 observer.observe(document, { attributeFilter: ['data-richtext-prop'], subtree: true });
+=======
+  const module = await import('./form-editor-support.js');
+  module.attachEventListners(main);
+}
+
+attachEventListners(document.querySelector('main'));
+>>>>>>> dea2bd6 (Initial commit)
