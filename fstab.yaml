@@ -1,2 +1,5 @@
 mountpoints:
-/: https://drive.google.com/drive/folders/1IdEUUemmHqiMccMZem6ZbSHZiluoFUb6?usp=sharing
+  /:
+  url: https://author-p138853-e1404402.adobeaemcloud.com/bin/franklin.delivery/anshikasing/forms-eds/main
+  type: "markup"
+  suffix: ".html"
